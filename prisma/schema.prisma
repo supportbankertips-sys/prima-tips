@@ -1,1 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+enum Role { USER ADMIN }
+enum SubscriptionPlan { DAILY WEEKLY MONTHLY }
+enum SubscriptionStatus { PENDING ACTIVE EXPIRED CANCELLED }
+enum PaymentStatus { PENDING PAID FAILED CANCELLED }
 
+model User {
+  id            String         @id @default(auto()) @map("_id") @db.ObjectId
+  name          String
+  email         String?        @unique
+  phone         String?        @unique
+  country       String
+  passwordHash  String
+  role          Role           @default(USER)
+  createdAt     DateTime       @default(now())
+  subscriptions Subscription[]
+  payments      Payment[]
+}
+
+model Subscription {
+  id        String             @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String             @db.ObjectId
+  user      User               @relation(fields: [userId], references: [id])
+  plan      SubscriptionPlan
+  status    SubscriptionStatus @default(PENDING)
+  startsAt  DateTime?
+  expiresAt DateTime?
+  createdAt DateTime           @default(now())
+  payment   Payment?
+  @@index([userId, status, expiresAt])
+}
+
+model Payment {
+  id                  String        @id @default(auto()) @map("_id") @db.ObjectId
+  userId              String        @db.ObjectId
+  user                User          @relation(fields: [userId], references: [id])
+  subscriptionId      String?       @unique @db.ObjectId
+  subscription        Subscription? @relation(fields: [subscriptionId], references: [id])
+  reference           String        @unique
+  provider            String
+  currency            String
+  amount              Int
+  status              PaymentStatus @default(PENDING)
+  providerTransaction String?
+  checkoutUrl         String?
+  rawStatus           String?
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+  @@index([userId, createdAt])
+}
+
+model Tip {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  homeTeam    String
+  awayTeam    String
+  competition String
+  kickoffAt   DateTime
+  market      String
+  prediction  String
+  odds        String?
+  confidence  Int?
+  isPremium   Boolean  @default(false)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  @@index([isPublished, isPremium, kickoffAt])
+}
+
+model WebhookEvent {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  eventKey   String   @unique
+  provider   String
+  receivedAt DateTime @default(now())
+}
