@@ -5,10 +5,27 @@ datasource db {
   provider = "mongodb"
   url      = env("DATABASE_URL")
 }
-enum Role { USER ADMIN }
-enum SubscriptionPlan { DAILY WEEKLY MONTHLY }
-enum SubscriptionStatus { PENDING ACTIVE EXPIRED CANCELLED }
-enum PaymentStatus { PENDING PAID FAILED CANCELLED }
+enum Role {
+  USER
+  ADMIN
+}
+enum SubscriptionPlan {
+  DAILY
+  WEEKLY
+  MONTHLY
+}
+enum SubscriptionStatus {
+  PENDING
+  ACTIVE
+  EXPIRED
+  CANCELLED
+}
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  CANCELLED
+}
 
 model User {
   id            String         @id @default(auto()) @map("_id") @db.ObjectId
