@@ -1,4 +1,4 @@
-# Prima Tips — MongoDB + Vercel application
+# Altima Tips — MongoDB + Vercel application
 
 Responsive Next.js + TypeScript platform starter for football predictions, free/premium tips, email-or-phone registration, login, member dashboard, VIP subscription expiry in East Africa Time, theme switching and a server-side Paylork integration boundary.
 
@@ -103,4 +103,4 @@ This is a full-stack starter, not a fully audited production service. Before lau
 - Have the payment amount units and package prices confirmed with Paylork before live checkout.
 
 ## Disclaimer
-Prima Tips provides predictions and informational content, not guaranteed outcomes or financial advice. Add legal-age controls, responsible-gambling messaging and country-specific restrictions before public launch.
+Altima Tips provides predictions and informational content, not guaranteed outcomes or financial advice. Add legal-age controls, responsible-gambling messaging and country-specific restrictions before public launch.
